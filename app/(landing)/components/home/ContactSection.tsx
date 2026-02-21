@@ -21,7 +21,7 @@ export function ContactSection() {
     {
       icon: MapPin,
       title: "Alamat",
-      content: "Jl. Sudirman No. 123, Jakarta Utara",
+      content: "Jakarta Utara",
       color: "text-blue-600",
     },
     {

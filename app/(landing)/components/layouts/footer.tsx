@@ -106,8 +106,6 @@ export function Footer() {
               <div className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-yellow-400 mt-1 flex-shrink-0" />
                 <span className="text-blue-100">
-                  Jl. Sudirman No. 123
-                  <br />
                   Jakarta Utara, Indonesia
                 </span>
               </div>
