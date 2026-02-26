@@ -73,6 +73,8 @@ export function AboutSection() {
                 src="https://images.unsplash.com/photo-1694702740570-0a31ee1525c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBvZmZpY2UlMjBidWlsZGluZ3xlbnwxfHx8fDE3NTg0MTM4ODV8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
                 alt="Gedung kantor modern"
                 className="w-full h-96 object-cover rounded-lg"
+                width={1080}
+                height={720}
               />
             </div>
             {/* Floating elements */}

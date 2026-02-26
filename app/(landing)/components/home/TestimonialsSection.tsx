@@ -5,12 +5,12 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 export function TestimonialsSection() {
   const testimonials = [
     {
-      name: "Budi Santoso",
-      position: "CEO, TechStart Indonesia",
+      name: "Bembi Kris Foklan",
+      position: "Founder, PT Blue Yellow",
       content:
-        "Krevean telah membantu kami mengoptimalkan operasional perusahaan dengan sangat baik. Tim mereka profesional dan hasil yang diberikan melebihi ekspektasi.",
-      rating: 5,
-      avatar: "BS",
+        "Krevean telah membantu kami mengoptimalkan personal branding perusahaan dengan sangat baik. Tim mereka profesional dan hasil yang diberikan melebihi ekspektasi.",
+      rating: 4,
+      avatar: "BK",
     },
     {
       name: "Sari Dewi",

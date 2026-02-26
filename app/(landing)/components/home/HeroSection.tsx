@@ -40,6 +40,8 @@ export function HeroSection() {
               <ImageWithFallback
                 src="https://images.unsplash.com/photo-1675434303097-210c75b61d3f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMG9mZmljZSUyMHRlYW18ZW58MXx8fHwxNzU4NDMwMzMwfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
                 alt="Tim profesional bekerja sama"
+                width={1080}
+                height={720}
                 className="w-full h-80 object-cover rounded-lg"
               />
             </div>
