@@ -32,6 +32,7 @@ const portfolioItems = [
     technologies: ["Next.js", "Postgres", "TypeScript", "Docker"],
     client: "PT Blue Yellow Indonesia",
     year: "2025",
+    link: "https://www.blueyellowindonesia.com",
     stats: { users: "100+", performance: "95%" },
   },
   {
@@ -45,6 +46,7 @@ const portfolioItems = [
     technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
     client: "W&D",
     year: "2025",
+    link: "https://sora.kretools.id",
     stats: { users: "200+", performance: "98.5%" },
   },
 ];
@@ -163,11 +165,17 @@ export function PortfolioSection() {
                     </Badge>
                   </div>
 
-                  {/* Hover button */}
+                  {/* Hover button — link ke website */}
                   <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <button className="w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white hover:bg-white hover:text-blue-600 transition-colors">
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white hover:bg-white hover:text-blue-600 transition-colors"
+                      aria-label={`Buka ${item.title}`}
+                    >
                       <ExternalLink className="w-4 h-4" />
-                    </button>
+                    </a>
                   </div>
 
                   {/* Bottom title overlay */}
@@ -208,14 +216,15 @@ export function PortfolioSection() {
                         <span>{item.stats.users} users</span>
                       </div>
                     </div>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 gap-1.5 font-semibold p-0 h-auto"
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors group/link"
                     >
                       Lihat Detail
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Button>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 transition-transform" />
+                    </a>
                   </div>
                 </div>
               </div>
