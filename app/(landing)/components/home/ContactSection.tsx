@@ -40,7 +40,7 @@ const contactInfo = [
   {
     icon: Mail,
     title: "Email",
-    content: "info@krevean.com",
+    content: "info@kretools.com",
     sub: "Balasan < 24 jam",
     gradient: "from-amber-400 to-orange-500",
   },
@@ -61,8 +61,6 @@ const contactInfo = [
 ];
 
 const socialLinks = [
-  { icon: Facebook, href: "#", label: "Facebook" },
-  { icon: Twitter, href: "#", label: "Twitter" },
   { icon: Instagram, href: "#", label: "Instagram" },
   { icon: Linkedin, href: "#", label: "LinkedIn" },
 ];

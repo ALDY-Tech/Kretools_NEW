@@ -65,7 +65,7 @@ export function Header() {
                 scrolled ? "text-blue-900" : "text-white"
               }`}
             >
-              Krevean
+              Kretools
             </span>
           </div>
 

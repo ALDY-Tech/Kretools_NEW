@@ -75,7 +75,7 @@ export function AboutSection() {
                 backgroundClip: "text",
               }}
             >
-              Krevean
+              Kretools
             </span>
           </h2>
         </div>

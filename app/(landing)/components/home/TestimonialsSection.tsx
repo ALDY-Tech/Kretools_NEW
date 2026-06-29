@@ -8,7 +8,7 @@ const testimonials = [
     name: "Bembi Kris Foklan",
     position: "Founder, PT Blue Yellow",
     content:
-      "Krevean telah membantu kami mengoptimalkan personal branding perusahaan dengan sangat baik. Tim mereka profesional dan hasil yang diberikan melebihi ekspektasi kami.",
+      "Kretools telah membantu kami mengoptimalkan personal branding perusahaan dengan sangat baik. Tim mereka profesional dan hasil yang diberikan melebihi ekspektasi kami.",
     rating: 4,
     avatar: "BK",
     gradient: "from-blue-500 to-cyan-500",
@@ -35,7 +35,7 @@ const testimonials = [
     name: "Rina Marlina",
     position: "CEO, PT Maju Bersama",
     content:
-      "Solusi bisnis yang diberikan Krevean benar-benar mengubah cara kami beroperasi. ROI kami meningkat signifikan dalam waktu 3 bulan pertama.",
+      "Solusi bisnis yang diberikan Kretools benar-benar mengubah cara kami beroperasi. ROI kami meningkat signifikan dalam waktu 3 bulan pertama.",
     rating: 5,
     avatar: "RM",
     gradient: "from-yellow-400 to-amber-500",
@@ -44,7 +44,7 @@ const testimonials = [
     name: "Doni Setiawan",
     position: "COO, Startup Nusantara",
     content:
-      "Krevean bukan sekadar vendor, mereka adalah mitra bisnis sejati yang benar-benar peduli dengan pertumbuhan perusahaan kami.",
+      "Kretools bukan sekadar vendor, mereka adalah mitra bisnis sejati yang benar-benar peduli dengan pertumbuhan perusahaan kami.",
     rating: 5,
     avatar: "DS",
     gradient: "from-sky-500 to-blue-500",
@@ -53,7 +53,7 @@ const testimonials = [
     name: "Hesti Pratiwi",
     position: "Marketing Dir., Brand Co.",
     content:
-      "Tim kreatif Krevean memahami kebutuhan brand kami dengan sangat baik. Hasilnya selalu memuaskan dan tepat sasaran.",
+      "Tim kreatif Kretools memahami kebutuhan brand kami dengan sangat baik. Hasilnya selalu memuaskan dan tepat sasaran.",
     rating: 4,
     avatar: "HP",
     gradient: "from-orange-400 to-rose-500",

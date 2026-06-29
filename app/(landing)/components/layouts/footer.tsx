@@ -13,8 +13,6 @@ import {
 
 export function Footer() {
   const socialLinks = [
-    { icon: Facebook, href: "#", label: "Facebook" },
-    { icon: Twitter, href: "#", label: "Twitter" },
     { icon: Instagram, href: "#", label: "Instagram" },
     { icon: Linkedin, href: "#", label: "LinkedIn" },
   ];
@@ -83,7 +81,7 @@ export function Footer() {
               <div className="flex items-center gap-2 mb-1">
                 <Sparkles className="w-5 h-5 text-yellow-400" />
                 <span className="text-white font-semibold font-[Syne]">
-                  Newsletter Krevean
+                  Newsletter Kretools
                 </span>
               </div>
               <p className="text-blue-300 text-sm">
@@ -134,7 +132,7 @@ export function Footer() {
                 <div className="absolute -inset-1 rounded-xl bg-yellow-400/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity" style={{ zIndex: -1 }} />
               </div>
               <span className="text-xl font-bold font-[Syne] text-white tracking-wide">
-                Krevean
+                Kretools
               </span>
             </div>
 
@@ -245,7 +243,7 @@ export function Footer() {
                 </div>
                 <div>
                   <div className="text-white text-sm font-medium">Email</div>
-                  <span className="text-blue-300/70 text-sm">info@krevean.com</span>
+                  <span className="text-blue-300/70 text-sm">info@kretools.com</span>
                 </div>
               </div>
             </div>
@@ -262,7 +260,7 @@ export function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-blue-400/50 text-sm">
               © {new Date().getFullYear()}{" "}
-              <span className="text-blue-300/70 font-medium">Krevean</span>. Semua
+              <span className="text-blue-300/70 font-medium">Kretools</span>. Semua
               hak dilindungi undang-undang.
             </p>
             <div className="flex gap-6 text-sm">

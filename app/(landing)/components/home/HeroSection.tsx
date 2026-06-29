@@ -132,7 +132,7 @@ export function HeroSection() {
                 asChild
                 variant="outline"
                 size="lg"
-                className="border-white/30 text-white hover:bg-white/10 hover:border-white/50 font-semibold text-base px-8 rounded-2xl backdrop-blur-sm transition-all duration-300"
+                className="border-white/30 text-white hover:bg-yellow-400/50 hover:border-white/50 font-semibold text-base px-8 rounded-2xl backdrop-blur-sm transition-all duration-300"
               >
                 <a href="#about">Pelajari Lebih Lanjut</a>
               </Button>
