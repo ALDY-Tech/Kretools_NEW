@@ -1,228 +1,285 @@
-"use client"; // Tambahkan ini jika kamu nantinya ingin membuat tombol filter kategori berfungsi
+"use client";
 
-import { ExternalLink, Calendar, Users } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { useState, useEffect, useRef } from "react";
+import { ExternalLink, Calendar, Users, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { ImageWithFallback } from "../image/ImageWithFallback";
 
-export function PortfolioSection() {
-  const portfolioItems = [
-    {
-      id: 1,
-      title: "Corporate Website Blue Yellow",
-      category: "Corporate",
-      description:
-        "Website perusahaan dengan design modern, CMS terintegrasi, dan fitur multi-bahasa untuk meningkatkan brand awareness secara global.",
-      image:
-        "https://images.unsplash.com/photo-1516608427826-02bd1660ae12?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb3Jwb3JhdGUlMjB3ZWJzbWVyY2UlMjB3ZWJzaXRlJTIwZGFzaGJvYXJkfGVufDF8fHx8MTc1ODQwMjk2NHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      technologies: ["Next", "Postgres", "Typescript", "Docker"],
-      client: "PT Blue Yellow Indonesia",
-      year: "2025",
-      stats: {
-        users: "100+",
-        performance: "95%",
-      },
-    },
-    {
-      id: 2,
-      title: "Corporate Website ",
-      category: "Corporate",
-      description:
-        "Website perusahaan dengan design modern, CMS terintegrasi, dan fitur multi-bahasa untuk meningkatkan brand awareness secara global.",
-      image:
-        "https://images.unsplash.com/photo-1462396240927-52058a6a84ec?q=80&w=1073&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
-      client: "W&D ",
-      year: "2025",
-      stats: {
-        users: "200+",
-        performance: "98.5%",
-      },
-    },
-  ];
+function useInView(threshold = 0.1) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const obs = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) { setInView(true); obs.disconnect(); } },
+      { threshold }
+    );
+    if (ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, [threshold]);
+  return { ref, inView };
+}
 
-  const categories = [
-    "Semua",
-    "E-Commerce",
-    "Corporate",
-    "Food & Beverage",
-    "SaaS",
-    "Fintech",
-    "Healthcare",
-  ];
+const portfolioItems = [
+  {
+    id: 1,
+    title: "Corporate Website Blue Yellow",
+    category: "Corporate",
+    description:
+      "Website perusahaan dengan design modern, CMS terintegrasi, dan fitur multi-bahasa untuk meningkatkan brand awareness secara global.",
+    image:
+      "https://images.unsplash.com/photo-1516608427826-02bd1660ae12?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb3Jwb3JhdGUlMjB3ZWJzbWVyY2UlMjB3ZWJzaXRlJTIwZGFzaGJvYXJkfGVufDF8fHx8MTc1ODQwMjk2NHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+    technologies: ["Next.js", "Postgres", "TypeScript", "Docker"],
+    client: "PT Blue Yellow Indonesia",
+    year: "2025",
+    stats: { users: "100+", performance: "95%" },
+  },
+  {
+    id: 2,
+    title: "Corporate Website W&D",
+    category: "Corporate",
+    description:
+      "Website perusahaan dengan design modern, CMS terintegrasi, dan fitur multi-bahasa untuk meningkatkan brand awareness secara global.",
+    image:
+      "https://images.unsplash.com/photo-1462396240927-52058a6a84ec?q=80&w=1073&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+    client: "W&D",
+    year: "2025",
+    stats: { users: "200+", performance: "98.5%" },
+  },
+];
+
+const allCategories = ["Semua", "E-Commerce", "Corporate", "Food & Beverage", "SaaS", "Fintech", "Healthcare"];
+
+const globalStats = [
+  { value: "5+", label: "Proyek Selesai", color: "text-blue-600" },
+  { value: "500+", label: "Total Users", color: "text-amber-500" },
+  { value: "98.9%", label: "Average Uptime", color: "text-blue-600" },
+  { value: "95%", label: "Client Retention", color: "text-amber-500" },
+];
+
+export function PortfolioSection() {
+  const [activeCategory, setActiveCategory] = useState("Semua");
+  const { ref, inView } = useInView();
+
+  const filtered =
+    activeCategory === "Semua"
+      ? portfolioItems
+      : portfolioItems.filter((p) => p.category === activeCategory);
 
   return (
     <section
       id="portfolio"
-      className="py-20 bg-gradient-to-br from-gray-50 to-blue-50"
+      className="py-24 relative overflow-hidden"
+      style={{
+        background: "linear-gradient(180deg, #ffffff 0%, #f0f4ff 100%)",
+      }}
     >
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl mb-4 text-blue-800 font-bold">
-            Portfolio <span className="text-yellow-600">Kami</span>
+      {/* Background decoration */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(37,99,235,0.04) 0%, transparent 70%)",
+        }}
+      />
+
+      <div className="container mx-auto px-4" ref={ref}>
+        {/* Header */}
+        <div
+          className={`text-center mb-12 transition-all duration-700 ${
+            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          }`}
+        >
+          <div className="section-label justify-center mb-4">PORTFOLIO KAMI</div>
+          <h2 className="text-4xl md:text-5xl font-bold font-[Syne] text-gray-900 mb-4">
+            Hasil Karya{" "}
+            <span
+              style={{
+                background: "linear-gradient(135deg, #2563eb, #eab308)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }}
+            >
+              Terbaik
+            </span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-lg text-gray-500 max-w-2xl mx-auto">
             Lihat hasil karya terbaik kami dalam mengembangkan solusi digital
-            yang inovatif dan berkualitas tinggi untuk berbagai industri.
+            yang inovatif dan berkualitas tinggi.
           </p>
         </div>
 
-        {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {categories.map((category, index) => (
-            <Button
-              key={index}
-              variant={index === 0 ? "default" : "outline"}
-              className={`${
-                index === 0
-                  ? "bg-blue-600 text-white hover:bg-blue-700"
-                  : "border-blue-200 text-blue-600 hover:bg-blue-50"
+        {/* Category Filter — pill tabs */}
+        <div
+          className={`flex flex-wrap justify-center gap-2 mb-12 transition-all duration-700 delay-200 ${
+            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          }`}
+        >
+          {allCategories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActiveCategory(cat)}
+              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
+                activeCategory === cat
+                  ? "bg-blue-600 text-white shadow-lg shadow-blue-600/30 scale-105"
+                  : "bg-white text-gray-600 border border-gray-200 hover:border-blue-300 hover:text-blue-600 hover:shadow-md"
               }`}
             >
-              {category}
-            </Button>
+              {cat}
+            </button>
           ))}
         </div>
 
         {/* Portfolio Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {portfolioItems.map((item) => (
-            <Card
-              key={item.id}
-              className="group overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 flex flex-col"
-            >
-              <div className="relative overflow-hidden w-full h-48">
-                {/* DITAMBAHKAN: width dan height untuk ImageWithFallback */}
-                <ImageWithFallback
-                  src={item.image}
-                  alt={item.title}
-                  width={800}
-                  height={600}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute top-4 left-4">
-                  <Badge className="bg-blue-600 text-white border-0">
-                    {item.category}
-                  </Badge>
+        <div className="grid md:grid-cols-2 gap-8 mb-16">
+          {filtered.length > 0 ? (
+            filtered.map((item, i) => (
+              <div
+                key={item.id}
+                className={`group relative rounded-3xl overflow-hidden bg-white border border-gray-100
+                  shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2
+                  ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}
+                `}
+                style={{ transitionDelay: inView ? `${i * 100 + 300}ms` : "0ms" }}
+              >
+                {/* Image */}
+                <div className="relative overflow-hidden h-56">
+                  <ImageWithFallback
+                    src={item.image}
+                    alt={item.title}
+                    width={800}
+                    height={600}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  {/* Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-gray-900/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+
+                  {/* Top badge */}
+                  <div className="absolute top-4 left-4">
+                    <Badge className="bg-blue-600/90 text-white border-0 backdrop-blur-sm text-xs font-semibold px-3 py-1">
+                      {item.category}
+                    </Badge>
+                  </div>
+
+                  {/* Hover button */}
+                  <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <button className="w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white hover:bg-white hover:text-blue-600 transition-colors">
+                      <ExternalLink className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  {/* Bottom title overlay */}
+                  <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                    <h3 className="text-xl font-bold font-[Syne] text-white">
+                      {item.title}
+                    </h3>
+                  </div>
                 </div>
-                <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <Button
-                    size="sm"
-                    className="bg-white text-blue-600 hover:bg-blue-50"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                  </Button>
+
+                {/* Content */}
+                <div className="p-6">
+                  <p className="text-gray-500 text-sm leading-relaxed mb-4 line-clamp-2">
+                    {item.description}
+                  </p>
+
+                  {/* Tech badges */}
+                  <div className="flex flex-wrap gap-2 mb-5">
+                    {item.technologies.slice(0, 4).map((tech, ti) => (
+                      <span
+                        key={ti}
+                        className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Stats row */}
+                  <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+                    <div className="flex items-center gap-4 text-sm text-gray-400">
+                      <div className="flex items-center gap-1.5">
+                        <Calendar className="w-4 h-4" />
+                        <span>{item.year}</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <Users className="w-4 h-4" />
+                        <span>{item.stats.users} users</span>
+                      </div>
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 gap-1.5 font-semibold p-0 h-auto"
+                    >
+                      Lihat Detail
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
                 </div>
               </div>
-
-              {/* DITAMBAHKAN: flex-grow agar tinggi card rata jika teksnya panjang/pendek */}
-              <CardContent className="p-6 flex flex-col flex-grow">
-                <h3 className="text-xl font-bold mb-2 text-blue-800 group-hover:text-blue-600 transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-gray-600 mb-4 line-clamp-3 flex-grow">
-                  {item.description}
-                </p>
-
-                {/* Technologies */}
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {item.technologies.slice(0, 3).map((tech, techIndex) => (
-                    <Badge
-                      key={techIndex}
-                      variant="secondary"
-                      className="text-xs bg-yellow-100 text-yellow-700 hover:bg-yellow-200 border-0"
-                    >
-                      {tech}
-                    </Badge>
-                  ))}
-                  {item.technologies.length > 3 && (
-                    <Badge
-                      variant="secondary"
-                      className="text-xs bg-gray-100 text-gray-600 border-0"
-                    >
-                      +{item.technologies.length - 3}
-                    </Badge>
-                  )}
-                </div>
-
-                {/* DIPERBAIKI: Struktur div untuk info dan client */}
-                <div className="mt-auto">
-                  {/* Project Info */}
-                  <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
-                    <div className="flex items-center space-x-1">
-                      <Calendar className="w-4 h-4" />
-                      <span>{item.year}</span>
-                    </div>
-                    <div className="flex items-center space-x-1">
-                      <Users className="w-4 h-4" />
-                      <span>{item.stats.users} users</span>
-                    </div>
-                  </div>
-
-                  {/* Client Info */}
-                  <div className="border-t border-gray-100 pt-4">
-                    <p className="font-medium text-blue-800 mb-1">
-                      {item.client}
-                    </p>
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-500">
-                        Uptime: {item.stats.performance}
-                      </span>
-                      <Button
-                        variant="link"
-                        className="text-yellow-600 hover:text-yellow-700 p-0 h-auto font-semibold"
-                      >
-                        Lihat Detail →
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+            ))
+          ) : (
+            <div className="col-span-2 text-center py-16 text-gray-400">
+              <div className="text-4xl mb-4">🚧</div>
+              <p className="text-lg font-medium">Proyek kategori ini segera hadir</p>
+            </div>
+          )}
         </div>
 
-        {/* Stats Section */}
-        <div className="mt-20 bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div>
-              <div className="text-3xl md:text-4xl font-bold text-blue-600 mb-2">5+</div>
-              <p className="text-gray-600 text-sm md:text-base">Proyek Selesai</p>
-            </div>
-            <div>
-              <div className="text-3xl md:text-4xl font-bold text-yellow-600 mb-2">
-                500+
+        {/* Global Stats */}
+        <div
+          className={`rounded-3xl border border-gray-100 bg-white p-8 shadow-lg transition-all duration-700 delay-500 ${
+            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          }`}
+        >
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {globalStats.map((s, i) => (
+              <div key={i} className="text-center group">
+                <div
+                  className={`text-4xl font-bold font-[Syne] ${s.color} mb-1 group-hover:scale-110 transition-transform duration-300`}
+                >
+                  {s.value}
+                </div>
+                <p className="text-gray-500 text-sm">{s.label}</p>
               </div>
-              <p className="text-gray-600 text-sm md:text-base">Total Users</p>
-            </div>
-            <div>
-              <div className="text-3xl md:text-4xl font-bold text-blue-600 mb-2">98.9%</div>
-              <p className="text-gray-600 text-sm md:text-base">Average Uptime</p>
-            </div>
-            <div>
-              <div className="text-3xl md:text-4xl font-bold text-yellow-600 mb-2">95%</div>
-              <p className="text-gray-600 text-sm md:text-base">Client Retention</p>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* CTA Section */}
-        <div className="mt-16 text-center">
-          <h3 className="text-2xl md:text-3xl font-bold mb-4 text-blue-800">
+        {/* CTA */}
+        <div
+          className={`mt-14 text-center transition-all duration-700 delay-600 ${
+            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          }`}
+        >
+          <h3 className="text-2xl md:text-3xl font-bold font-[Syne] mb-4 text-gray-900">
             Siap Memulai Proyek{" "}
-            <span className="text-yellow-600">Berikutnya?</span>
+            <span
+              style={{
+                background: "linear-gradient(135deg, #2563eb, #eab308)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }}
+            >
+              Berikutnya?
+            </span>
           </h3>
-          <p className="text-gray-600 mb-8 max-w-2xl mx-auto text-lg">
+          <p className="text-gray-500 mb-8 max-w-xl mx-auto">
             Mari diskusikan kebutuhan proyek Anda dan wujudkan solusi digital
             yang sesuai dengan visi bisnis Anda.
           </p>
           <Button
+            asChild
             size="lg"
-            className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all"
+            className="btn-shimmer bg-blue-600 hover:bg-blue-700 text-white font-bold px-10 py-6 rounded-2xl shadow-lg shadow-blue-600/30 hover:shadow-blue-600/50 transition-all duration-300 hover:scale-105 gap-2"
           >
-            Mulai Konsultasi
+            <a href="#contact">
+              Mulai Konsultasi
+              <ArrowRight className="w-5 h-5" />
+            </a>
           </Button>
         </div>
       </div>
