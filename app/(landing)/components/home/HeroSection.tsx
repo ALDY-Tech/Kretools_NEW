@@ -94,30 +94,30 @@ export function HeroSection() {
         />
       </div>
 
-      <div className="container mx-auto px-4 py-24 relative z-10">
-        <div className="grid md:grid-cols-2 gap-16 items-center">
+      <div className="container mx-auto px-4 py-16 md:py-24 relative z-10">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
           {/* Left Content */}
-          <div className="animate-fade-in-left">
+          <div className="animate-fade-in-left text-center md:text-left">
             {/* Badge pill */}
-            <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-6 text-sm text-yellow-300 font-medium border border-yellow-400/30">
+            <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-5 text-sm text-yellow-300 font-medium border border-yellow-400/30">
               <Sparkles className="w-4 h-4 text-yellow-400" />
               Dipercaya oleh 50+ Klien
             </div>
 
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold font-[Syne] leading-tight mb-6">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-[Syne] leading-tight mb-5">
               Solusi Bisnis{" "}
               <span className="gradient-text">Terpercaya</span>{" "}
               <br className="hidden lg:block" />
               untuk Masa Depan
             </h1>
 
-            <p className="text-lg md:text-xl mb-10 text-blue-200 leading-relaxed max-w-xl">
+            <p className="text-base md:text-xl mb-8 text-blue-200 leading-relaxed max-w-xl mx-auto md:mx-0">
               Kami menyediakan layanan berkualitas tinggi dengan dedikasi penuh
               untuk membantu mengembangkan bisnis Anda menuju kesuksesan yang
               berkelanjutan.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 mb-14">
+            <div className="flex flex-col sm:flex-row gap-3 mb-10 justify-center md:justify-start">
               <Button
                 asChild
                 size="lg"
@@ -139,7 +139,7 @@ export function HeroSection() {
             </div>
 
             {/* Animated Stats */}
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-3 gap-4 max-w-xs mx-auto md:max-w-none md:mx-0">
               {[
                 { target: 50, suffix: "+", label: "Klien Puas" },
                 { target: 95, suffix: "%", label: "Kepuasan" },
@@ -147,17 +147,17 @@ export function HeroSection() {
               ].map((stat, i) => (
                 <div key={i} className="text-center">
                   <AnimatedCounter target={stat.target} suffix={stat.suffix} />
-                  <div className="text-blue-300 text-sm mt-1">{stat.label}</div>
-                  <div className="w-8 h-0.5 bg-yellow-400/50 mx-auto mt-2 rounded-full" />
+                  <div className="text-blue-300 text-xs md:text-sm mt-1">{stat.label}</div>
+                  <div className="w-6 md:w-8 h-0.5 bg-yellow-400/50 mx-auto mt-2 rounded-full" />
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Right Image */}
-          <div className="relative animate-fade-in-right">
+          {/* Right Image — hidden on mobile, shown from md up */}
+          <div className="relative animate-fade-in-right hidden md:block">
             {/* Floating image frame */}
-            <div className="animate-float relative">
+            <div className="animate-float relative mx-8">
               {/* Outer glow ring */}
               <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-blue-400/30 to-yellow-400/20 blur-xl" />
               {/* Yellow accent frame */}
@@ -167,7 +167,7 @@ export function HeroSection() {
                   alt="Tim profesional bekerja sama"
                   width={1080}
                   height={720}
-                  className="w-full h-80 object-cover rounded-2xl"
+                  className="w-full h-72 lg:h-80 object-cover rounded-2xl"
                 />
                 {/* Overlay gradient */}
                 <div className="absolute inset-1.5 rounded-2xl bg-gradient-to-t from-blue-900/30 to-transparent" />
@@ -175,45 +175,27 @@ export function HeroSection() {
             </div>
 
             {/* Floating badge top-right */}
-            <div className="absolute -top-6 -right-4 glass rounded-2xl px-4 py-3 shadow-xl border border-white/20 animate-float-slow">
+            <div className="absolute top-0 right-0 glass rounded-2xl px-4 py-3 shadow-xl border border-white/20 animate-float-slow">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                <span className="text-white text-sm font-semibold">
-                  Klien Aktif
-                </span>
+                <span className="text-white text-sm font-semibold">Klien Aktif</span>
               </div>
-              <div className="text-2xl font-bold text-white font-[Syne]">
-                50+
-              </div>
+              <div className="text-2xl font-bold text-white font-[Syne]">50+</div>
             </div>
 
             {/* Floating badge bottom-left */}
-            <div className="absolute -bottom-6 -left-4 glass rounded-2xl px-4 py-3 shadow-xl border border-white/20 animate-float delay-300">
-              <div className="text-yellow-400 text-xs font-semibold mb-1">
-                ⭐ Rating Klien
-              </div>
+            <div className="absolute bottom-0 left-0 glass rounded-2xl px-4 py-3 shadow-xl border border-white/20 animate-float delay-300">
+              <div className="text-yellow-400 text-xs font-semibold mb-1">⭐ Rating Klien</div>
               <div className="flex items-baseline gap-1">
-                <span className="text-2xl font-bold text-white font-[Syne]">
-                  4.9
-                </span>
+                <span className="text-2xl font-bold text-white font-[Syne]">4.9</span>
                 <span className="text-blue-300 text-sm">/5.0</span>
               </div>
             </div>
-
-            {/* Decorative dots */}
-            <div
-              className="absolute -bottom-12 right-8 w-20 h-20 opacity-30"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle, #eab308 1.5px, transparent 1.5px)",
-                backgroundSize: "10px 10px",
-              }}
-            />
           </div>
         </div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-blue-300 animate-bounce">
+        <div className="mt-10 md:absolute md:bottom-8 md:left-1/2 md:-translate-x-1/2 flex flex-col items-center gap-2 text-blue-300 animate-bounce">
           <span className="text-xs tracking-widest uppercase">Scroll</span>
           <ChevronDown className="w-5 h-5" />
         </div>

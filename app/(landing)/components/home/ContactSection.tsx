@@ -115,10 +115,10 @@ export function ContactSection() {
   return (
     <>
       <section id="contact" className="py-0 relative overflow-hidden">
-      <div ref={ref} className="grid lg:grid-cols-2 min-h-[700px]">
+      <div ref={ref} className="grid lg:grid-cols-2">
         {/* Left — Dark Info Panel */}
         <div
-          className={`relative flex flex-col justify-center px-10 py-20 transition-all duration-700 ${
+          className={`relative flex flex-col justify-center px-6 sm:px-10 py-16 lg:py-20 transition-all duration-700 ${
             inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-12"
           }`}
           style={{
@@ -172,7 +172,7 @@ export function ContactSection() {
             </p>
 
             {/* Contact Cards */}
-            <div className="grid grid-cols-2 gap-3 mb-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
               {contactInfo.map((info, i) => (
                 <div
                   key={i}
@@ -234,7 +234,7 @@ export function ContactSection() {
 
         {/* Right — Contact Form */}
         <div
-          className={`flex flex-col justify-center px-10 py-20 bg-white transition-all duration-700 delay-200 ${
+          className={`flex flex-col justify-center px-6 sm:px-10 py-16 lg:py-20 bg-white transition-all duration-700 delay-200 ${
             inView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-12"
           }`}
         >

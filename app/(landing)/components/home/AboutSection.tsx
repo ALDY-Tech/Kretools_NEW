@@ -144,7 +144,7 @@ export function AboutSection() {
           {/* Right: Image */}
           <div className={`relative transition-all duration-700 delay-400 ${inView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-12"}`}>
             {/* Image wrapper */}
-            <div className="relative">
+            <div className="relative mx-6 lg:mx-0">
               {/* Decorative background shape */}
               <div
                 className="absolute -inset-6 rounded-3xl opacity-10"
@@ -158,7 +158,7 @@ export function AboutSection() {
                 <ImageWithFallback
                   src="https://images.unsplash.com/photo-1694702740570-0a31ee1525c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBvZmZpY2UlMjBidWlsZGluZ3xlbnwxfHx8fDE3NTg0MTM4ODV8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
                   alt="Gedung kantor modern"
-                  className="w-full h-96 object-cover rounded-2xl"
+                  className="w-full h-64 md:h-96 object-cover rounded-2xl"
                   width={1080}
                   height={720}
                 />
@@ -166,7 +166,7 @@ export function AboutSection() {
               </div>
 
               {/* Floating badge */}
-              <div className="absolute -top-5 -right-5 bg-white rounded-2xl px-5 py-3 shadow-xl border border-gray-100">
+              <div className="absolute -top-4 -right-4 sm:-top-5 sm:-right-5 bg-white rounded-2xl px-4 py-2.5 shadow-xl border border-gray-100">
                 <div className="text-xs text-gray-400 mb-0.5">Since</div>
                 <div className="text-2xl font-bold font-[Syne] text-blue-700">
                   2024
@@ -174,7 +174,7 @@ export function AboutSection() {
               </div>
 
               {/* Floating badge 2 */}
-              <div className="absolute -bottom-5 -left-5 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-2xl px-5 py-3 shadow-xl">
+              <div className="absolute -bottom-4 -left-4 sm:-bottom-5 sm:-left-5 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-2xl px-4 py-2.5 shadow-xl">
                 <div className="text-xs text-yellow-900 font-medium mb-0.5">
                   Kepuasan Klien
                 </div>
